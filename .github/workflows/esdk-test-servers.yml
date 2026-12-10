@@ -213,8 +213,10 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: aws/aws-crypto-tools-commons/.github/workflows/esdk-test-server-reusable.yml@main
+    # TODO: point this and commons-ref at main once aws/aws-crypto-tools-commons#89 merges.
+    uses: aws/aws-crypto-tools-commons/.github/workflows/esdk-test-server-reusable.yml@lucmcdon/test-server-infra
     with:
+      commons-ref: lucmcdon/test-server-infra
       runner: ubuntu-latest
       focus: net
       checkout-languages: net,rust-dafny,go
@@ -225,8 +227,10 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: aws/aws-crypto-tools-commons/.github/workflows/esdk-test-server-reusable.yml@main
+    # TODO: point this and commons-ref at main once aws/aws-crypto-tools-commons#89 merges.
+    uses: aws/aws-crypto-tools-commons/.github/workflows/esdk-test-server-reusable.yml@lucmcdon/test-server-infra
     with:
+      commons-ref: lucmcdon/test-server-infra
       runner: ubuntu-latest
       focus: rust-dafny
       checkout-languages: net,rust-dafny,go
@@ -237,8 +241,10 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: aws/aws-crypto-tools-commons/.github/workflows/esdk-test-server-reusable.yml@main
+    # TODO: point this and commons-ref at main once aws/aws-crypto-tools-commons#89 merges.
+    uses: aws/aws-crypto-tools-commons/.github/workflows/esdk-test-server-reusable.yml@lucmcdon/test-server-infra
     with:
+      commons-ref: lucmcdon/test-server-infra
       runner: ubuntu-latest
       focus: go
       checkout-languages: net,rust-dafny,go
