@@ -19,8 +19,13 @@ aws-config = "1.8.12"
 aws-lc-rs = {version = "1.18.0"}
 aws-lc-sys = { version = "0.47", optional = true }
 aws-lc-fips-sys = { version = "0.14.1", optional = true }
-aws-sdk-dynamodb = "1.103.0"
-aws-sdk-kms = "1.98.0"
+# Before aws-sdk-dynamodb 1.142.0 and aws-sdk-kms 1.135.0, the SDK's default `rustls` feature
+# enables the legacy hyper 0.14 / rustls 0.21 HTTPS client, and Cargo unifies that feature into
+# every crate that depends on this one. Keep only the default HTTPS client and Tokio runtime.
+# Default features can be restored once the minimum versions reach those releases:
+# https://github.com/awslabs/aws-sdk-rust/discussions/1257
+aws-sdk-dynamodb = { version = "1.103.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
+aws-sdk-kms = { version = "1.98.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
 aws-smithy-runtime-api = {version = "1.10.0", features = ["client"] }
 aws-smithy-types = "1.3.6"
 chrono = "0.4.43"
