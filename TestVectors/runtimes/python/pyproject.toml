@@ -20,6 +20,10 @@ aws-encryption-sdk-dafny = { path = "../../../AwsEncryptionSDK/runtimes/python",
 
 # Run TestVectors against the released native ESDK-Python
 aws-encryption-sdk = ">=4.0.1"
+# TEMPORARY: aws-encryption-sdk 4.0.7 imports six without declaring it, and python-dateutil 4
+# (allowed by botocore>=1.45.0) no longer pulls it in. Remove once a release of
+# aws-encryption-sdk-python includes aws/aws-encryption-sdk-python#833.
+six = ">=1.5"
 
 [tool.poetry.group.test.dependencies]
 pytest = "^7.4.0"

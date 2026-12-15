@@ -166,7 +166,12 @@ jobs:
           NET_400_VALID_VECTORS=$GITHUB_WORKSPACE/v4Net400Valid/vectors
           mkdir -p $NET_400_VALID_VECTORS
           DOWNLOAD_NAME=valid-Net-4.0.0.zip
-          unzip -o -qq $DOWNLOAD_NAME -d $NET_400_VALID_VECTORS
+          # Windows runner images do not ship unzip; 7-Zip is preinstalled.
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z x -y -bso0 -bsp0 $DOWNLOAD_NAME -o"$NET_400_VALID_VECTORS"
+          else
+            unzip -o -qq $DOWNLOAD_NAME -d $NET_400_VALID_VECTORS
+          fi
 
       - name: Run ESDK-NET @ v4.0.0 Valid Vectors expect success
         working-directory: ./AwsEncryptionSDK/runtimes/net/TestVectorsNative/TestVectors
@@ -188,7 +193,12 @@ jobs:
           NET_400_INVALID_VECTORS=$GITHUB_WORKSPACE/v4Net400Invalid/vectors
           mkdir -p $NET_400_INVALID_VECTORS
           DOWNLOAD_NAME=invalid-Net-4.0.0.zip
-          unzip -o -qq $DOWNLOAD_NAME -d $NET_400_INVALID_VECTORS
+          # Windows runner images do not ship unzip; 7-Zip is preinstalled.
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z x -y -bso0 -bsp0 $DOWNLOAD_NAME -o"$NET_400_INVALID_VECTORS"
+          else
+            unzip -o -qq $DOWNLOAD_NAME -d $NET_400_INVALID_VECTORS
+          fi
 
       - name: Run ESDK-NET @ v4.0.0 Invalid Vectors .NET 48 expect failure
         working-directory: ./AwsEncryptionSDK/runtimes/net/TestVectorsNative/TestVectors
@@ -250,7 +260,12 @@ jobs:
           NET_401_VECTORS=$GITHUB_WORKSPACE/v4Net401/vectors
           mkdir -p $NET_401_VECTORS
           DOWNLOAD_NAME=v4-Net-4.0.1.zip
-          unzip -o -qq $DOWNLOAD_NAME -d $NET_401_VECTORS
+          # Windows runner images do not ship unzip; 7-Zip is preinstalled.
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z x -y -bso0 -bsp0 $DOWNLOAD_NAME -o"$NET_401_VECTORS"
+          else
+            unzip -o -qq $DOWNLOAD_NAME -d $NET_401_VECTORS
+          fi
 
       - name: Run ESDK-NET @ v4.0.1 Vectors expect success
         working-directory: ./AwsEncryptionSDK/runtimes/net/TestVectorsNative/TestVectors
