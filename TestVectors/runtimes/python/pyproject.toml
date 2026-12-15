@@ -20,6 +20,8 @@ aws-encryption-sdk-dafny = { path = "../../../AwsEncryptionSDK/runtimes/python",
 
 # Run TestVectors against the released native ESDK-Python
 aws-encryption-sdk = ">=4.0.1"
+# The released ESDK-Python imports six but does not list it as a dependency.
+six = "*"
 
 [tool.poetry.group.test.dependencies]
 pytest = "^7.4.0"
