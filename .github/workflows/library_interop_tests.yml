@@ -105,7 +105,12 @@ jobs:
           mkdir -p $PYTHON_23_VECTOR_PATH
           DOWNLOAD_NAME=python23.zip
           curl --no-progress-meter --output $DOWNLOAD_NAME --location $VECTORS_URL
-          unzip -o -qq $DOWNLOAD_NAME  -d $PYTHON_23_VECTOR_PATH
+          # The Windows runner image has no unzip, but it has 7-Zip.
+          if [ "$RUNNER_OS" == "Windows" ]; then
+            7z x -y -o"$PYTHON_23_VECTOR_PATH" $DOWNLOAD_NAME > /dev/null
+          else
+            unzip -o -qq $DOWNLOAD_NAME  -d $PYTHON_23_VECTOR_PATH
+          fi
           rm  $DOWNLOAD_NAME
 
       - name: Decrypt Python 2.3.0 Test Vectors on .net48 (Windows ONLY)
