@@ -1,1 +1,1 @@
-["decrypt-accepts-signature-trailing-garbage"]
+["decrypt-accepts-signature-trailing-garbage", "aws-kms-discovery-keyring-fails-on-other-provider-info"]
